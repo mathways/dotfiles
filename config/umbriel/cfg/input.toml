@@ -1,0 +1,23 @@
+# niri: input.kdl
+[input.keyboard]
+layout = "us,ru"
+options = "grp:alt_shift_toggle"
+numlock_toggle = true
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+
+[input.mouse]
+accel_profile = "flat"
+sensitivity = 0.0
+
+[input.cursor]
+theme = "capitaine-cursors"
+
+[input.focus]
+follows_mouse = "off"
+
+[workspaces]
+back_and_forth = true   # niri: workspace-auto-back-and-forth
+# hot corners: disabled by default (niri: hot-corners off)

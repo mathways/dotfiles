@@ -1,0 +1,13 @@
+{
+  "components": {
+    "wallpaperSelector": {
+      "activeLayout": "My layout",
+      "savedLayouts": [
+        {
+          "name": "My layout",
+          "values": {}
+        }
+      ]
+    }
+  }
+}

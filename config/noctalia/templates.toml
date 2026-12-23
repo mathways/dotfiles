@@ -1,0 +1,19 @@
+# Own templates (Noctalia v5). Rendered on every palette change.
+
+# Translucent Discord (Vencord): layered over the community "Noctalia Material" theme.
+[theme.templates.user.vencord_glass]
+input_path = "templates/vencord-glass.css"
+output_path = "$XDG_CONFIG_HOME/Vencord/themes/noctalia-glass.theme.css"
+
+# Steam Material-Theme via Millennium 3.x (themes live in Steam/millennium/themes, not steamui/skins).
+# Copy of the community "steam" template input, with the current output path.
+[theme.templates.user.steam_millennium]
+input_path = "templates/steam-millennium.css"
+output_path = "~/.local/share/Steam/millennium/themes/Material-Theme/css/main/colors/matugen.css"
+
+# Umbriel scratchpad windows: same border colors as normal windows, following the palette.
+# The hook writes them into the rule at the end of ~/.config/umbriel/config.toml.
+[theme.templates.user.umbriel_scratchpad_border]
+input_path = "templates/umbriel-scratchpad-border.txt"
+output_path = "$XDG_CACHE_HOME/noctalia/umbriel-scratchpad-border.txt"
+post_hook = "sh ~/.config/umbriel/scripts/scratchpad-border-sync.sh"

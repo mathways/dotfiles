@@ -1,0 +1,140 @@
+# niri: keybinds.kdl. Same key combos, Umbriel actions.
+# This table replaces Umbriel's built-in binds entirely.
+[keybinds]
+
+"Mod+Shift+Escape" = { action = "cheatsheet-toggle", repeat = false }
+
+# ─── Applications ───
+"Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+Shift+Return" = "spawn noctalia msg panel-toggle wallpaper"
+"Mod+S" = "spawn noctalia msg panel-toggle control-center"
+"Mod+Shift+S" = "spawn noctalia msg settings-toggle"
+"Mod+Ctrl+Return" = "spawn noctalia msg panel-toggle launcher"
+"Mod+B" = { action = "spawn zen-browser", repeat = false }
+"Mod+Alt+L" = "spawn noctalia msg session lock"
+"Mod+Shift+Q" = "spawn noctalia msg panel-toggle session"
+"Mod+P" = { action = "spawn skwd-wall-v2", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
+
+# ─── Media ───
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86AudioPlay" = { action = "spawn noctalia msg media play", allow_when_locked = true, repeat = false }
+"XF86AudioPause" = { action = "spawn noctalia msg media stop", allow_when_locked = true, repeat = false }
+
+# ─── Brightness ───
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# ─── Window movement and focus ───
+"Mod+Q" = { action = "window-close", repeat = false }
+
+"Mod+Left" = "window-focus-left"
+"Mod+H" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+L" = "window-focus-right"
+"Mod+Up" = "window-focus-up"
+"Mod+K" = "workspace-previous"
+"Mod+Down" = "window-focus-down"
+"Mod+J" = "workspace-next"
+
+"Mod+Ctrl+Left" = "column-move-left"
+"Mod+Ctrl+H" = "column-move-left"
+"Mod+Ctrl+Right" = "column-move-right"
+"Mod+Ctrl+L" = "column-move-right"
+"Mod+Ctrl+Up" = "window-move-up"
+"Mod+Ctrl+K" = "window-move-up"
+"Mod+Ctrl+Down" = "window-move-down"
+"Mod+Ctrl+J" = "window-move-down"
+
+"Mod+Home" = "column-focus-first"
+"Mod+End" = "column-focus-last"
+"Mod+Ctrl+Home" = "column-move-to-first"
+"Mod+Ctrl+End" = "column-move-to-last"
+
+"Mod+Shift+Left" = "output-focus-left"
+"Mod+Shift+Right" = "output-focus-right"
+"Mod+Shift+Up" = "output-focus-up"
+"Mod+Shift+Down" = "output-focus-down"
+
+"Mod+Shift+Ctrl+Left" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+Right" = "column-move-to-output-right"
+"Mod+Shift+Ctrl+Up" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+Down" = "column-move-to-output-down"
+
+# ─── Workspace switching (wheel) ───
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+Ctrl+WheelDown" = { action = "column-move-to-workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+WheelUp" = { action = "column-move-to-workspace-previous", cooldown_ms = 150 }
+
+"Mod+WheelRight" = "window-focus-right"
+"Mod+WheelLeft" = "window-focus-left"
+"Mod+Ctrl+WheelRight" = "column-move-right"
+"Mod+Ctrl+WheelLeft" = "column-move-left"
+
+"Mod+Shift+WheelDown" = "window-focus-right"
+"Mod+Shift+WheelUp" = "window-focus-left"
+"Mod+Ctrl+Shift+WheelDown" = "column-move-right"
+"Mod+Ctrl+Shift+WheelUp" = "column-move-left"
+
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+
+"Mod+Ctrl+1" = "column-move-to-workspace --index 1"
+"Mod+Ctrl+2" = "column-move-to-workspace --index 2"
+"Mod+Ctrl+3" = "column-move-to-workspace --index 3"
+"Mod+Ctrl+4" = "column-move-to-workspace --index 4"
+"Mod+Ctrl+5" = "column-move-to-workspace --index 5"
+"Mod+Ctrl+6" = "column-move-to-workspace --index 6"
+"Mod+Ctrl+7" = "column-move-to-workspace --index 7"
+"Mod+Ctrl+8" = "column-move-to-workspace --index 8"
+"Mod+Ctrl+9" = "column-move-to-workspace --index 9"
+
+"Mod+Tab" = "workspace-focus-last"
+
+# ─── Scratchpads ───
+"Mod+M" = { action = "scratchpad-toggle music", repeat = false }
+"Mod+Space" = { action = "scratchpad-toggle stash", repeat = false }
+"Mod+Shift+Space" = { action = "window-move-to-scratchpad stash", repeat = false }
+"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad stash", repeat = false }
+
+# ─── Alt+Tab window switcher (Noctalia; niri had a built-in one) ───
+"Alt+Tab" = "spawn noctalia msg window-switcher hold"
+"Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse"
+
+# ─── Layout ───
+"Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }   # niri: expand-column-to-available-width
+"Mod+C" = "column-center"
+"Mod+Ctrl+C" = "window-center"   # center a floating/scratchpad window (niri: center-visible-columns, no Umbriel equivalent)
+"Mod+Minus" = "spawn ~/.config/umbriel/scripts/resize.sh width -0.1"   # floating: shrinks around center
+"Mod+Equal" = "spawn ~/.config/umbriel/scripts/resize.sh width +0.1"
+"Mod+Shift+Minus" = "spawn ~/.config/umbriel/scripts/resize.sh height -0.1"
+"Mod+Shift+Equal" = "spawn ~/.config/umbriel/scripts/resize.sh height +0.1"
+
+# ─── Modes ───
+"Mod+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+
+# ─── Screenshots (via Noctalia): clipboard only, like niri screenshot-path null ───
+"Ctrl+Shift+1" = { action = "spawn noctalia msg screenshot-region --copy-to-clipboard --no-save-to-file", repeat = false }
+"Ctrl+Shift+2" = { action = "spawn noctalia msg screenshot-fullscreen --copy-to-clipboard --no-save-to-file", repeat = false }
+"Ctrl+Shift+3" = { action = "spawn noctalia msg screenshot-window --copy-to-clipboard --no-save-to-file", repeat = false }
+
+# ─── Escape hatch / session ───
+"Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+"Ctrl+Alt+Delete" = { action = "session-quit", repeat = false }
+"Mod+Shift+P" = { action = "dpms-off", repeat = false }
+"Mod+O" = { action = "overview-toggle", repeat = false }

@@ -1,0 +1,12 @@
+# niri: display.kdl. Names: `umbriel outputs`
+[output.DP-2]
+mode = "1920x1080@239.760"
+scale = 1.0
+position = [0, 0]
+focus_at_startup = true
+
+[output.HDMI-A-1]
+mode = "1920x1080@144.001"
+scale = 1.0
+transform = "90"
+position = [1920, 0]

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+config="$HOME/.config/fancontrol/fancontrol"
+
+sudo install -m 0644 "$config" /etc/fancontrol
+sudo systemctl disable --now coolercontrold.service || true
+sudo systemctl enable --now fancontrol.service
+
+systemctl --no-pager --full status fancontrol.service

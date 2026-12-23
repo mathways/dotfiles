@@ -1,0 +1,33 @@
+layout {
+    gaps 13
+
+    focus-ring {
+        on
+        width 4
+    }
+    border {
+        off
+    }
+    shadow {
+        on
+        softness 40
+        spread 0
+        offset x=0 y=15
+    }
+    center-focused-column "never"
+
+    background-color "transparent"
+
+
+    default-column-width {
+        proportion 0.5
+    }
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    struts {}
+}

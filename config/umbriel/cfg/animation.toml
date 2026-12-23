@@ -1,0 +1,26 @@
+# niri: animation.kdl (springs damping-ratio=1.0, stiffness N -> "spring:1,N")
+[animation.workspaces]
+curve = "spring:1,1000"
+
+[animation.windows_move]
+curve = "spring:1,800"
+
+[animation.windows_resize]
+curve = "spring:1,1000"
+
+[animation.overview]
+curve = "spring:1,900"
+
+[animation.windows_in]
+curve = "easeout"   # niri: ease-out-quad 200ms
+duration_ms = 200
+
+[animation.windows_out]
+curve = "easeout"   # niri: ease-out-cubic 200ms
+duration_ms = 200
+
+# Scratchpad show/hide: custom pop-in (scale + fade), see ../effects/popin.
+[animation.scratchpad]
+curve = "easeout"
+duration_ms = 250
+effect = "popin"

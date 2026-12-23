@@ -1,0 +1,4 @@
+# niri: noctalia.kdl
+[colors.border]
+focused = "#f7b7baff"
+unfocused = "#171212ff"

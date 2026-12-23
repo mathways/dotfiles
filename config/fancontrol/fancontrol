@@ -1,0 +1,13 @@
+# Aggressive motherboard fan curve for active it8689 fan headers.
+# Uses CPU Tctl from k10temp as the temperature source.
+INTERVAL=2
+DEVPATH=hwmon7=devices/platform/it87.2624 hwmon4=devices/pci0000:00/0000:00:18.3
+DEVNAME=hwmon7=it8689 hwmon4=k10temp
+FCTEMPS=hwmon7/pwm1=hwmon4/temp1_input hwmon7/pwm2=hwmon4/temp1_input hwmon7/pwm4=hwmon4/temp1_input
+FCFANS=hwmon7/pwm1=hwmon7/fan1_input hwmon7/pwm2=hwmon7/fan2_input hwmon7/pwm4=hwmon7/fan4_input
+MINTEMP=hwmon7/pwm1=35 hwmon7/pwm2=35 hwmon7/pwm4=35
+MAXTEMP=hwmon7/pwm1=80 hwmon7/pwm2=80 hwmon7/pwm4=80
+MINSTART=hwmon7/pwm1=110 hwmon7/pwm2=110 hwmon7/pwm4=110
+MINSTOP=hwmon7/pwm1=100 hwmon7/pwm2=100 hwmon7/pwm4=100
+MINPWM=hwmon7/pwm1=100 hwmon7/pwm2=100 hwmon7/pwm4=100
+MAXPWM=hwmon7/pwm1=255 hwmon7/pwm2=255 hwmon7/pwm4=255

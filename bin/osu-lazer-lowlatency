@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+export OSU_SDL3=1
+export SDL_VIDEO_DOUBLE_BUFFER=1
+export SDL_AUDIODRIVER=pipewire
+export SDL_AUDIO_DEVICE_SAMPLE_FRAMES=16
+export PIPEWIRE_LATENCY=32/48000
+exec "$HOME/Downloads/osu.AppImage"

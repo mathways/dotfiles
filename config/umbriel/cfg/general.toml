@@ -1,0 +1,12 @@
+# niri: autostart.kdl + misc.kdl
+[general]
+autostart = ["noctalia", "~/.config/umbriel/scripts/skwd-to-noctalia.sh --watch"]   # 2nd: keep Noctalia wallpaper/palette in sync with skwd-wall (Mod+P)
+focus_on_activate = false  # apps may not steal focus without a valid activation token (was true: Ayugram/Discord jumped on notifications)
+show_cheatsheet = false    # niri: hotkey-overlay skip-at-startup
+
+[environment]
+ELECTRON_OZONE_PLATFORM_HINT = "auto"
+QT_QPA_PLATFORM = "wayland"
+QT_QPA_PLATFORMTHEME = "gtk3"
+QT_WAYLAND_DISABLE_WINDOWDECORATION = "1"
+# XDG_SESSION_TYPE / XDG_CURRENT_DESKTOP are set by Umbriel itself

@@ -1,0 +1,4 @@
+# Scratchpad pop-in: select with [animation.scratchpad] effect = "popin"
+[effects.preset.popin]
+kind = "animation"
+shader = "shader.glsl"

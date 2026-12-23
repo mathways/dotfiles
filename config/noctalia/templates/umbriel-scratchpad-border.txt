@@ -1,0 +1,2 @@
+#{{colors.primary.default.hex_stripped}}FF
+#{{colors.surface_variant.default.hex_stripped}}FF

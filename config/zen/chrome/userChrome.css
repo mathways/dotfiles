@@ -1,0 +1,35 @@
+@import "/home/matteo/.cache/noctalia/zen-browser/zen-userChrome.css";
+
+/* Restore Zen transparency after Noctalia v5 sets opaque theme backgrounds. */
+:root {
+  --toolbar-bgcolor: transparent !important;
+  --zen-themed-toolbar-bg: transparent !important;
+  --zen-main-browser-background: color-mix(in srgb, var(--base) 90%, transparent) !important; /* light tint like kitty */
+  --toolbox-bgcolor-inactive: transparent !important;
+  --lwt-sidebar-background-color: transparent !important;
+  --zen-colors-primary: transparent !important;
+  --zen-colors-tertiary: transparent !important;
+}
+
+#navigator-toolbox,
+#zen-tabbox-wrapper,
+#zen-appcontent-navbar-container,
+#TabsToolbar,
+hbox#titlebar,
+#browser,
+#appcontent,
+.browserContainer,
+.sidebar-panel {
+  background-color: transparent !important;
+}
+
+#zen-sidebar-splitter {
+  background-color: transparent !important;
+  opacity: 0 !important;
+}
+
+/* Noctalia sets an opaque background on this element itself, which beats :root. */
+#zen-browser-background {
+  --zen-main-browser-background: color-mix(in srgb, var(--base) 90%, transparent) !important;
+  --zen-main-browser-background-old: color-mix(in srgb, var(--base) 90%, transparent) !important;
+}

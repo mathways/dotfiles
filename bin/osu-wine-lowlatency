@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+export PIPEWIRE_LATENCY=64/48000
+export PULSE_LATENCY_MSEC=1
+
+if command -v gamemoderun >/dev/null 2>&1; then
+    exec gamemoderun "$HOME/.local/bin/osu-wine" "$@"
+fi
+
+exec "$HOME/.local/bin/osu-wine" "$@"

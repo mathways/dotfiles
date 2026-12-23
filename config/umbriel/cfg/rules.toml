@@ -1,0 +1,114 @@
+# niri: rules.kdl
+
+# All windows: blur behind (corner radius 16 is set globally in layout.toml)
+[[window_rule]]
+blur = true
+# Live (WE) wallpaper is drawn on the "bottom" layer; the optimized blur only
+# samples the cached "background" layer, so blur the real scene instead.
+blur_optimized = false
+
+# Lone tiled window on a workspace: full width (scale 1) instead of a centered half.
+# Umbriel drops this when a second column appears and restores it when alone again.
+[[window_rule]]
+match.is_alone = true
+default_scrolling_extent = 1.0
+
+# Noctalia settings window: floating, translucent
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1080, height = 920 }
+opacity = 0.75
+
+# Umbriel's own dialogs
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielShortcuts$"
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+# Translucent terminals and editors (kitty uses its own background_opacity)
+[[window_rule]]
+match.app_id = "^(Alacritty|code|dev\\.zed\\.Zed)$"
+opacity = 0.75
+
+# AyuGram (Qt Telegram): no background-only transparency, so whole-window opacity.
+[[window_rule]]
+match.app_id = "^com\\.ayugram\\.desktop$"
+opacity = 0.92
+
+# ...but keep its photo/video viewer opaque.
+[[window_rule]]
+match.app_id = "^com\\.ayugram\\.desktop$"
+match.title = "^Media viewer$"
+opacity = 1.0
+
+# Steam client (XWayland CEF: no background-only transparency). Games are steam_app_*, not matched.
+[[window_rule]]
+match.app_id = "^steam$"
+opacity = 0.9
+
+# ...but keep Big Picture opaque.
+[[window_rule]]
+match.app_id = "^steam$"
+match.title = "Big Picture"
+opacity = 1.0
+
+# File managers (Luciole sets its own background_opacity, see ~/.config/luciole)
+[[window_rule]]
+match.app_id = "^(org\\.kde\\.dolphin|org\\.gnome\\.Nautilus)$"
+opacity = 0.9
+
+# Firefox/Zen menus: blurred popups
+# (niri popups opacity 0.7 has no Umbriel equivalent)
+[[window_rule]]
+match.app_id = "^(firefox|zen)$"
+blur_popups = true
+
+# Open at full column width (niri: open-maximized).
+# Not default_maximize: Zen/Firefox unmaximize themselves right after opening
+# (sizemode "normal" in xulstore) and fall back to half width.
+[[window_rule]]
+match.app_id = "^(zen|chromium|osu!|steam)$"   # steam: min width ~1010px doesn't fit half a screen
+default_scrolling_extent = 1.0
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+# Noctalia layers (niri: layer-rule blocks)
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|window-switcher|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-"
+blur_optimized = false
+
+# ─── Scratchpads ───
+# Declaring any [[scratchpad]] removes the implicit "default" ("default" is reserved),
+# so the general-purpose one is named "stash".
+[[scratchpad]]
+name = "stash"
+
+# Spotify on Mod+M: launches it if not running, otherwise shows/hides it over any workspace.
+[[scratchpad]]
+name = "music"
+spawn_when_empty = "spotify"
+
+[[window_rule]]
+match.app_id = "^(spotify|Spotify)$"
+default_scratchpad = "music"
+
+# Dota 2 runs borderless (-noborder); let Umbriel make it fullscreen so it covers the bar.
+[[window_rule]]
+match.app_id = "^dota2$"
+default_fullscreen = true

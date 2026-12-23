@@ -1,0 +1,25 @@
+# niri: layout.kdl + misc.kdl (blur)
+[layout]
+mode = "scrolling"
+gap = 13
+extent_presets = [0.33333, 0.5, 0.66667]
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+center_focused = "never"
+
+[appearance]
+prefer_no_csd = true
+corner_radius = 16
+border_width = 4        # niri: focus-ring width 4 (border off)
+
+[appearance.shadow]
+enabled = true
+softness = 40
+offset_x = 0
+offset_y = 15
+
+[appearance.blur]
+passes = 1
+noise = 0.03
+saturation = 1.0
